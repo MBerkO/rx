@@ -1,48 +1,61 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <link rel="stylesheet" type="text/css" href="styles.css">
-        <link rel="icon" href="favicon.ico" type="image/x-icon">
-        <title>Reçete</title>
-    </head>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reçete</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+
 <body>
-    <h2>REÇETE</h2>
-    <table>
-        <tr>
-            <td>Adı, soyadı</td>
-            <td>Tarih</td>
-        </tr>
-        <tr>
-            <td><input type="text"></td>
-            <td><input type="date"></td>
-        </tr>
-        <tr>
-            <td>Kimlik numarası</td>
-            <td rowspan="6"></td>
-        </tr>
-        <tr>
-            <td><input type="text"></td>
-        </tr>
-        <tr>
-            <td>Protokol numarası</td>
-        </tr>
-        <tr>
-            <td><input type="text"></td>
-        </tr>
-        <tr>
-            <td>Tanı</td>
-        </tr>
-        <tr>
-            <td><input type="text"></td>
-        </tr>
-        <tr>
-            <th colspan="2">İlaçlar</th>
-        </tr>
-        <tr>
-            <td colspan="2"><textarea rows="20"></textarea></td>
-        </tr>
-    </table>
+
+    <button id="theme-toggle" class="theme-toggle" aria-label="Koyu Modu Aç/Kapat">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <path
+                d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+        </svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+    </button>
+
+    <div class="main-container">
+        <h2>REÇETE</h2>
+
+        <div class="grid-form">
+            <div class="cell label">Adı, soyadı</div>
+            <div class="cell label">Tarih</div>
+
+            <div class="cell"><input type="text" id="patient-name"></div>
+            <div class="cell"><input type="date" id="date"></div>
+
+            <div class="cell label">Kimlik numarası</div>
+            <div class="cell sidebar" style="grid-row: span 6;"></div>
+
+            <div class="cell"><input type="text" id="tc-no" maxlength="11"></div>
+
+            <div class="cell label">Protokol numarası</div>
+            <div class="cell"><input type="text" id="protocol-no"></div>
+
+            <div class="cell label">Tanı</div>
+            <div class="cell"><input type="text" id="diagnosis"></div>
+
+            <div class="cell header full-width">İlaçlar</div>
+            <div class="cell full-width content">
+                <textarea id="medications" rows="20"></textarea>
+            </div>
+        </div>
+
+        <div class="actions no-print">
+            <button id="print-btn">Yazdır</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
 </body>
-<p><button onclick="javascript:window.print()" class="print-button">Yazdır</button></p>
+
 </html>
