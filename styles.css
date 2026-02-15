@@ -17,9 +17,11 @@
 
 body {
     margin: 0;
-    padding: 20px;
+    padding: 0;
     display: flex;
     justify-content: center;
+    align-items: center;
+    min-height: 100vh;
     background-color: var(--bg-color-light);
     transition: background-color 0.3s ease;
     color: var(--text-color);
@@ -49,7 +51,6 @@ body.dark-mode {
 }
 
 .theme-toggle:hover {
-    transform: scale(1.1);
     background-color: #f0f0f0;
 }
 
@@ -177,7 +178,7 @@ input {
 
 textarea {
     padding: 8px;
-    min-height: 12cm;
+    min-height: 10cm;
     resize: none;
 }
 
@@ -208,6 +209,7 @@ button#print-btn:hover {
 /* --- Print Media --- */
 @media print {
     @page {
+        size: A5 portrait;
         margin: 0;
     }
 
@@ -215,19 +217,25 @@ button#print-btn:hover {
         margin: 0;
         padding: 0;
         background: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
     }
 
     .main-container {
-        width: 100%;
+        width: 14.8cm;
+        height: 21cm;
         max-width: none;
         box-shadow: none;
-        padding: 0.5cm;
+        padding: 1cm;
         margin: 0;
+        border: none;
     }
 
     .no-print,
     .theme-toggle {
-        display: none;
+        display: none !important;
     }
 
     input:focus,
